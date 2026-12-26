@@ -1,27 +1,34 @@
 # Port Royale 4 for macOS
 
-An Apple silicon launcher and game importer for the PCNative port of **Port Royale 4**. The target Windows game build is **1.6.0.21040**. The wrapper version is **1.0.0**.
-
-## Current build
-
-The local installer requires the complete signed **Port Royale 4.app** from PCNative, version **1.0.1**. It imports the native runtime and game data from that app. The standalone distribution that accepts the Windows installation directly requires the same native runtime at packaging time.
-
-The launcher has been built and signed for Apple silicon. The original game and native host are required to test the full import and gameplay.
+Play **Port Royale 4** on Apple silicon with a native macOS launcher and a built-in ARM64 game runtime. The wrapper is version **1.0.0** and targets game build **1.6.0.21040**.
 
 ## Features
 
-- Native macOS launcher with an interface that follows the macOS language.
-- Separate game language choice with German, English, French, Spanish, Italian, Portuguese, Russian, Japanese, Korean, Simplified Chinese and Traditional Chinese.
-- One-time import with a Finder shortcut to the imported files.
-- User profiles and settings under `~/Library/Application Support/PCNative/Port Royale 4`.
-- Hold **Option** on launch to reopen the launcher after selecting **Don’t show again**.
+- Metal graphics and an optional performance HUD in the game's display settings.
+- A launcher that follows your macOS language and lets you choose the game language separately.
+- One-time import and a Finder shortcut to the imported files.
+- Local profiles, saves and settings. Hold **Option** while opening the app to show the launcher again after enabling **Don’t show again**.
+- [Quiver Launcher integration](QUIVER.md).
 
-## Local setup
+The game language menu includes German, English, French, Spanish, Italian, Portuguese, Russian, Japanese, Korean, Simplified Chinese and Traditional Chinese.
 
-Use an Apple silicon Mac with macOS 26.6 or later. Open the installer, choose **Import game…** and select the complete PCNative Mac app. The installer checks the signed app, the native host and the game file catalog before installing a private copy. Allow about 8 GB of free space for the first import. The original installation stays intact.
+## Getting started
 
-![Port Royale 4 launcher in German before import](screenshots/launcher.png)
+You need an Apple silicon Mac with macOS 26.6 or later and Metal 4 support. The ad-hoc signed app includes the native runtime and its dependencies. You supply your own copy of the game. No compiler is required.
 
-[Developer packaging instructions](dev/README.md) · [Quiver integration](QUIVER.md)
+1. Extract the ZIP and open **Port Royale 4.app**.
+2. Select **Import game…** and choose the installed Windows game folder containing `PortRoyale4.exe`, `data0.fuk`, `data1.fuk`, `patch.fuk` and the `movie` folder. A matching, complete PCNative Mac app also works.
+3. Allow at least 8 GB of free space for the import, plus space for saves and caches.
+4. Choose the game language and press **Play**.
 
-Port Royale 4 belongs to its original developers and publishers. This independent project uses the [PCNative port](https://github.com/ProfDrLuigi/PCNative/tree/main/ports/port-royale-4) and wintomac. A personal copy of the game is required.
+The importer checks file hashes for the supported build and copies the required files to `~/Library/Application Support/PCNative/Port Royale 4/Imported/Contents/Resources/GameData`. The original installation stays intact. The game stores profiles, saves and logs in the parent `PCNative/Port Royale 4` support folder.
+
+## Screenshots
+
+![Port Royale 4 launcher in English before the first import](screenshots/launcher.png)
+
+![Port Royale 4 launcher in German before the first import](screenshots/launcher-de.png)
+
+## Credits
+
+Port Royale 4 belongs to its original developers and publishers. This independent wrapper uses the [PCNative port](https://github.com/ProfDrLuigi/PCNative/tree/main/ports/port-royale-4), wintomac, DXVK, MoltenVK, SDL and FAudio. See the [development notes](dev/README.md) and the bundled license notices.

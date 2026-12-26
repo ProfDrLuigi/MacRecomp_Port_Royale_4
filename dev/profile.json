@@ -68,6 +68,7 @@
     }
   ],
   "renderer_sha256": "12c860d8440498e0d08a010f279e2673fbcf40f66e04e39d8e1ff36124fd5dee",
-  "native_sha256": "4e8983513f021ce64d8f52640e582f66af288529c0f47b997347f35c765098db",
+  "native_sha256": "9e57c3cd6d9182f256f2b4d48f98fad925aaeb31211e9f81c3833c957fb04edc",
+  "build_manifest_sha256": "6d4a9be1fbf8a1fb11ac102fad201c5919beaa6c354d3b3fefe7d06cdaf1b194",
   "patch_sha256": "e232d818e7514c5099200edea3e6bdba3657ce2f8ff0fb91c1013b293ad7f61c"
 }

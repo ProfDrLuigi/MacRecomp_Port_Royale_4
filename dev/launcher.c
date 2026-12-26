@@ -242,8 +242,7 @@ static void verify_runtime(int verify_all) {
     if (game_fd < 0) fail("imported GameData is missing");
     join(resources, sizeof resources, contents, "Resources");
     join(icd, sizeof icd, resources, "vulkan/icd.d/MoltenVK_icd.json");
-    check_file(contents_fd, "MacOS/PortRoyale4Game",
-               "4e8983513f021ce64d8f52640e582f66af288529c0f47b997347f35c765098db", 1);
+    check_file(contents_fd, "MacOS/PortRoyale4Game", PR4_NATIVE_SHA256, 1);
     int native_fd = open_beneath(contents_fd, "MacOS/PortRoyale4Game");
     if (native_fd < 0) fail("native game binary is missing");
     struct stat st;
