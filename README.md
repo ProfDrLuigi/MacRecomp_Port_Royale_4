@@ -2,6 +2,8 @@
 
 Play **Port Royale 4** on Apple silicon with a native macOS launcher and a built-in ARM64 game runtime. The wrapper is version **1.0.0** and targets game build **1.6.0.21040**.
 
+[Download the macOS wrapper v1.0.0](https://github.com/ProfDrLuigi/MacRecomp_Port_Royale_4/releases/download/v1.0.0/Port-Royale-4-1.0.0-macos-arm64.zip) · [Release notes and checksum](https://github.com/ProfDrLuigi/MacRecomp_Port_Royale_4/releases/tag/v1.0.0)
+
 ## Features
 
 - Metal graphics and an optional performance HUD in the game's display settings.
