@@ -1,5 +1,4 @@
 #import <AppKit/AppKit.h>
-#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #include "import.h"
 
 static const struct { const char *code; NSString *title; } languages[] = {
@@ -58,22 +57,21 @@ typedef struct {
     NSString *openFiles;
     NSString *ready;
     NSString *missing;
-    NSString *fullApp;
     NSString *copying;
 } ImportStrings;
 
 static const ImportStrings imports[] = {
-    {@"Spiel importieren…", @"Spieldateien öffnen", @"Spieldateien bereit", @"Wähle den installierten Spielordner oder die vollständige Mac-App.", @"Wähle die vollständige Port Royale 4.app (1.0.1).", @"Spieldateien werden geprüft und kopiert…"},
-    {@"Import game…", @"Open game files", @"Game files ready", @"Choose the installed game folder or the full Mac app.", @"Choose the complete Port Royale 4.app (1.0.1).", @"Checking and copying game files…"},
-    {@"Importer le jeu…", @"Ouvrir les fichiers", @"Fichiers du jeu prêts", @"Choisissez le dossier du jeu ou l’app Mac complète.", @"Choisissez l’app complète Port Royale 4 (1.0.1).", @"Vérification et copie des fichiers…"},
-    {@"Importar juego…", @"Abrir archivos", @"Archivos del juego listos", @"Elige la carpeta del juego o la app completa para Mac.", @"Elige la app completa Port Royale 4 (1.0.1).", @"Comprobando y copiando archivos…"},
-    {@"Importa gioco…", @"Apri file di gioco", @"File di gioco pronti", @"Scegli la cartella del gioco o l’app Mac completa.", @"Scegli l’app completa Port Royale 4 (1.0.1).", @"Verifica e copia dei file di gioco…"},
-    {@"Importar jogo…", @"Abrir ficheiros", @"Ficheiros do jogo prontos", @"Escolha a pasta do jogo ou a aplicação Mac completa.", @"Escolha a aplicação completa Port Royale 4 (1.0.1).", @"A verificar e copiar ficheiros…"},
-    {@"Импорт игры…", @"Открыть файлы", @"Файлы игры готовы", @"Выберите папку с игрой или полное приложение для Mac.", @"Выберите полное приложение Port Royale 4 (1.0.1).", @"Проверка и копирование файлов…"},
-    {@"ゲームをインポート…", @"ゲームデータを開く", @"ゲームデータの準備完了", @"ゲームのフォルダまたは完全版 Mac アプリを選択してください。", @"完全版の Port Royale 4.app（1.0.1）を選択してください。", @"ゲームデータの確認とコピーを実行中…"},
-    {@"게임 가져오기…", @"게임 파일 열기", @"게임 파일 준비 완료", @"게임 폴더 또는 전체 Mac 앱을 선택하세요.", @"전체 Port Royale 4.app(1.0.1)을 선택하세요.", @"게임 파일 확인 및 복사 중…"},
-    {@"导入游戏…", @"打开游戏文件", @"游戏文件已就绪", @"选择已安装的游戏文件夹或完整的 Mac 应用。", @"请选择完整的 Port Royale 4.app（1.0.1）。", @"正在检查并复制游戏文件…"},
-    {@"匯入遊戲…", @"開啟遊戲檔案", @"遊戲檔案已就緒", @"選擇已安裝的遊戲資料夾或完整的 Mac 應用程式。", @"請選擇完整的 Port Royale 4.app（1.0.1）。", @"正在檢查及複製遊戲檔案…"},
+    {@"Spiel importieren…", @"Spieldateien öffnen", @"Spieldateien bereit", @"Wähle den Installationsordner von Port Royale 4 für Windows.", @"Spieldateien werden geprüft und kopiert…"},
+    {@"Import game…", @"Open game files", @"Game files ready", @"Select the Port Royale 4 installation folder for Windows.", @"Checking and copying game files…"},
+    {@"Importer le jeu…", @"Ouvrir les fichiers", @"Fichiers du jeu prêts", @"Sélectionnez le dossier d’installation de Port Royale 4 sous Windows.", @"Vérification et copie des fichiers…"},
+    {@"Importar juego…", @"Abrir archivos", @"Archivos del juego listos", @"Selecciona la carpeta de instalación de Port Royale 4 para Windows.", @"Comprobando y copiando archivos…"},
+    {@"Importa gioco…", @"Apri file di gioco", @"File di gioco pronti", @"Seleziona la cartella di installazione di Port Royale 4 per Windows.", @"Verifica e copia dei file di gioco…"},
+    {@"Importar jogo…", @"Abrir ficheiros", @"Ficheiros do jogo prontos", @"Escolha a pasta de instalação de Port Royale 4 para Windows.", @"A verificar e copiar ficheiros…"},
+    {@"Импорт игры…", @"Открыть файлы", @"Файлы игры готовы", @"Выберите папку установки Port Royale 4 для Windows.", @"Проверка и копирование файлов…"},
+    {@"ゲームをインポート…", @"ゲームデータを開く", @"ゲームデータの準備完了", @"Windows 版 Port Royale 4 のインストールフォルダを選択してください。", @"ゲームデータの確認とコピーを実行中…"},
+    {@"게임 가져오기…", @"게임 파일 열기", @"게임 파일 준비 완료", @"Windows용 Port Royale 4 설치 폴더를 선택하세요.", @"게임 파일 확인 및 복사 중…"},
+    {@"导入游戏…", @"打开游戏文件", @"游戏文件已就绪", @"请选择 Windows 版 Port Royale 4 的安装文件夹。", @"正在检查并复制游戏文件…"},
+    {@"匯入遊戲…", @"開啟遊戲檔案", @"遊戲檔案已就緒", @"請選擇 Windows 版 Port Royale 4 的安裝資料夾。", @"正在檢查及複製遊戲檔案…"},
 };
 _Static_assert(sizeof imports / sizeof *imports == sizeof languages / sizeof *languages, "Import translations");
 
@@ -96,7 +94,7 @@ _Static_assert(sizeof imports / sizeof *imports == sizeof languages / sizeof *la
     bool ready = pr4_ready(self.directory.fileSystemRepresentation);
     const ImportStrings *strings = &imports[self.locale];
     self.status.stringValue = self.importing ? strings->copying :
-        ready ? strings->ready : pr4_has_runtime() ? strings->missing : strings->fullApp;
+        ready ? strings->ready : strings->missing;
     self.status.textColor = ready && !self.importing ? NSColor.systemGreenColor : NSColor.secondaryLabelColor;
     self.start.enabled = self.fileButton.enabled = ready && !self.importing;
     self.cancelButton.enabled = self.importButton.enabled = !self.importing;
@@ -113,10 +111,9 @@ _Static_assert(sizeof imports / sizeof *imports == sizeof languages / sizeof *la
     const ImportStrings *strings = &imports[self.locale];
     NSOpenPanel *panel = [NSOpenPanel openPanel];
     panel.title = strings->importTitle;
-    panel.message = pr4_has_runtime() ? strings->missing : strings->fullApp;
-    panel.canChooseDirectories = pr4_has_runtime();
-    panel.canChooseFiles = YES;
-    panel.allowedContentTypes = @[UTTypeApplicationBundle];
+    panel.message = strings->missing;
+    panel.canChooseDirectories = YES;
+    panel.canChooseFiles = NO;
     panel.treatsFilePackagesAsDirectories = NO;
     panel.allowsMultipleSelection = NO;
     if ([panel runModal] != NSModalResponseOK || !panel.URL) return;

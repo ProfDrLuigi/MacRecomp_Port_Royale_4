@@ -215,13 +215,7 @@ static void locate(void) {
     if (test_mode && (!override_used || strncmp(data_root, "/Volumes/Swap/", 14))) {
         errno = 0; fail("test mode requires an explicit data directory on Swap");
     }
-    char imported[PATH_MAX];
-    join(imported, sizeof imported, data_root, "Imported/Contents");
-    if (!pr4_has_runtime()) {
-        snprintf(contents, sizeof contents, "%s", imported);
-        join(executable, sizeof executable, contents, "MacOS/PortRoyale4Game");
-    }
-    join(game, sizeof game, imported, "Resources/GameData");
+    join(game, sizeof game, data_root, "Imported/Contents/Resources/GameData");
     join(image, sizeof image, game, "PortRoyale4.exe");
 }
 
@@ -413,8 +407,6 @@ int main(int argc, char **argv) {
         if (choice && !*choice) return 0;
     }
     if (!pr4_ready(data_root)) { errno = 0; fail("no verified game import is available"); }
-    // A first interactive import may have just installed a local native host.
-    locate();
     verify_runtime(full || (prepare && !input));
     clean_environment();
     const char *paths[] = {data_root, logs, temporary, shader, molten, caches};

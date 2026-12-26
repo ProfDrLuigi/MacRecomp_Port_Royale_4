@@ -17,7 +17,7 @@ The game language menu includes German, English, French, Spanish, Italian, Portu
 You need an Apple silicon Mac with macOS 26.6 or later and Metal 4 support. The ad-hoc signed app includes the native runtime and its dependencies. You supply your own copy of the game. No compiler is required.
 
 1. Extract the ZIP and open **Port Royale 4.app**.
-2. Select **Import game…** and choose the installed Windows game folder containing `PortRoyale4.exe`, `data0.fuk`, `data1.fuk`, `patch.fuk` and the `movie` folder. A matching, complete PCNative Mac app also works.
+2. Select **Import game…** and choose the installed Windows game folder containing `PortRoyale4.exe`, `data0.fuk`, `data1.fuk`, `patch.fuk` and the `movie` folder.
 3. Allow at least 8 GB of free space for the import, plus space for saves and caches.
 4. Choose the game language and press **Play**.
 

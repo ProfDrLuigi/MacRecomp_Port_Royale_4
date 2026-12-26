@@ -1,5 +1,4 @@
 #import <Foundation/Foundation.h>
-#import <Security/Security.h>
 #import <CommonCrypto/CommonDigest.h>
 #include <sys/stat.h>
 #include <stdio.h>
@@ -50,26 +49,13 @@ static NSDictionary *profile(void) {
     return data ? [NSJSONSerialization JSONObjectWithData:data options:0 error:NULL] : nil;
 }
 
-bool pr4_has_runtime(void) {
-    return regular(path(NSBundle.mainBundle.bundleURL, @"Contents/MacOS/PortRoyale4Game"));
-}
-
 bool pr4_ready(const char *root) {
     @autoreleasepool {
         NSURL *directory = [NSURL fileURLWithFileSystemRepresentation:root isDirectory:YES relativeToURL:nil];
         NSURL *target = path(directory, @"Imported");
         return regular(path(target, ReadyMarker)) && regular(path(path(target, GamePath), @"PortRoyale4.exe")) &&
-            (pr4_has_runtime() || regular(path(target, @"Contents/MacOS/PortRoyale4Game")));
+            regular(path(NSBundle.mainBundle.bundleURL, @"Contents/MacOS/PortRoyale4Game"));
     }
-}
-
-static bool signedApp(NSURL *url) {
-    SecStaticCodeRef code = NULL;
-    if (SecStaticCodeCreateWithPath((__bridge CFURLRef)url, kSecCSDefaultFlags, &code) != errSecSuccess)
-        return false;
-    OSStatus status = SecStaticCodeCheckValidity(code, kSecCSStrictValidate | kSecCSCheckAllArchitectures, NULL);
-    CFRelease(code);
-    return status == errSecSuccess;
 }
 
 static bool copyVerified(NSURL *source, NSURL *target, NSString *expected, NSError **error) {
@@ -84,17 +70,7 @@ static bool copyVerified(NSURL *source, NSURL *target, NSString *expected, NSErr
 static NSString *copyGame(NSURL *source, NSURL *stage, NSDictionary *pins) {
     NSFileManager *fm = NSFileManager.defaultManager;
     NSError *error = nil;
-    bool full = [source.pathExtension.lowercaseString isEqualToString:@"app"];
-    bool embedded = pr4_has_runtime();
     NSURL *native = path(NSBundle.mainBundle.bundleURL, @"Contents");
-    if (full) {
-        NSURL *app = source;
-        if (!signedApp(app)) return @"Invalid Port Royale 4 app signature.";
-        source = path(app, GamePath);
-        if (!embedded) native = path(app, @"Contents");
-    } else if (!embedded) {
-        return @"Select the complete Port Royale 4.app (1.0.1) to install its native runtime.";
-    }
     if (!pins || ![digest(path(native, HostPath)) isEqualToString:pins[@"native_sha256"]])
         return @"The native game host does not match the verified Port Royale 4 build.";
     NSURL *resources = path(native, @"Resources");
@@ -120,24 +96,14 @@ static NSString *copyGame(NSURL *source, NSURL *stage, NSDictionary *pins) {
     NSURL *game = path(stage, GamePath);
     if (![fm createDirectoryAtURL:game withIntermediateDirectories:YES attributes:nil error:&error])
         return error.localizedDescription;
-    if (!embedded) {
-        // A local installer can acquire the runtime from the user's signed app.
-        // Distribution packages already carry the native runtime themselves.
-        for (NSString *name in @[HostPath, @"Frameworks", @"Resources/Runtime.plist", @"Resources/vulkan"]) {
-            NSURL *dest = path(path(stage, @"Contents"), name);
-            if (![fm createDirectoryAtURL:dest.URLByDeletingLastPathComponent
-                withIntermediateDirectories:YES attributes:nil error:&error] ||
-                ![fm copyItemAtURL:path(native, name) toURL:dest error:&error]) return error.localizedDescription;
-        }
-    }
     NSArray *names = [catalog.allKeys sortedArrayUsingSelector:@selector(compare:)];
     NSUInteger count = 0;
     for (NSString *name in names) {
         if (![name isKindOfClass:NSString.class] || !safeRelative(name) ||
             ![catalog[name] isKindOfClass:NSString.class]) return @"Invalid game data path.";
-        if ([name isEqualToString:@"patc2.fuk"] && !full) continue;
+        if ([name isEqualToString:@"patc2.fuk"]) continue;
         NSURL *file = path(source, name);
-        if (!full && [helpers containsObject:name.lastPathComponent]) {
+        if ([helpers containsObject:name.lastPathComponent]) {
             if (![name isEqual:name.lastPathComponent] &&
                 ![name isEqual:[@"windows/system32/" stringByAppendingString:name.lastPathComponent]])
                 return @"Invalid runtime file path.";
@@ -150,12 +116,10 @@ static NSString *copyGame(NSURL *source, NSURL *stage, NSDictionary *pins) {
             fflush(stdout);
         }
     }
-    if (!full) {
-        NSURL *overlay = path(game, @"patc2.fuk");
-        NSData *bytes = pr4_overlay(path(game, @"patch.fuk"), &error);
-        if (!bytes || ![bytes writeToURL:overlay options:NSDataWritingAtomic error:&error] ||
-            ![digest(overlay) isEqual:catalog[@"patc2.fuk"]]) return error.localizedDescription ?: @"HUD resource validation failed.";
-    }
+    NSURL *overlay = path(game, @"patc2.fuk");
+    NSData *bytes = pr4_overlay(path(game, @"patch.fuk"), &error);
+    if (!bytes || ![bytes writeToURL:overlay options:NSDataWritingAtomic error:&error] ||
+        ![digest(overlay) isEqual:catalog[@"patc2.fuk"]]) return error.localizedDescription ?: @"HUD resource validation failed.";
     if (![@"Port Royale 4 1.6.0.21040\n" writeToURL:path(stage, ReadyMarker) atomically:YES
         encoding:NSUTF8StringEncoding error:&error]) return error.localizedDescription;
     return nil;
@@ -167,6 +131,15 @@ bool pr4_import_game(const char *root, const char *input, char *message, size_t 
         NSURL *directory = [NSURL fileURLWithFileSystemRepresentation:root isDirectory:YES relativeToURL:nil];
         NSURL *source = [NSURL fileURLWithFileSystemRepresentation:input isDirectory:YES relativeToURL:nil];
         source = source.URLByResolvingSymlinksInPath;
+        NSNumber *isDirectory = nil;
+        NSNumber *isPackage = nil;
+        [source getResourceValue:&isDirectory forKey:NSURLIsDirectoryKey error:NULL];
+        [source getResourceValue:&isPackage forKey:NSURLIsPackageKey error:NULL];
+        if (!isDirectory.boolValue || isPackage.boolValue ||
+            [source.pathExtension.lowercaseString isEqualToString:@"app"]) {
+            snprintf(message, capacity, "Select the Windows game installation folder.");
+            return false;
+        }
         NSURL *target = path(directory, @"Imported");
         NSURL *stage = path(directory, [@".pr4-import-" stringByAppendingString:NSUUID.UUID.UUIDString]);
         NSString *reason = nil;

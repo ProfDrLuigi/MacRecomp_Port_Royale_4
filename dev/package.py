@@ -83,10 +83,8 @@ def add_runtime(original, contents, runtime_input):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--local-app", type=Path, help="PCNative app 1.0.1 or its verified runtime backup")
+    parser.add_argument("--local-app", type=Path, required=True, help="PCNative app 1.0.1 or its verified runtime backup")
     parser.add_argument("--runtime-input", type=Path, help="Directory holding the five pinned runtime DLLs")
-    source.add_argument("--installer-only", action="store_true", help="Local installer requiring a full Mac app at import")
     parser.add_argument("--icon", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -101,8 +99,7 @@ def main():
         res = contents / "Resources"
         mac.mkdir(parents=True)
         res.mkdir()
-        if args.local_app:
-            add_runtime(args.local_app.resolve(strict=True), contents, args.runtime_input)
+        add_runtime(args.local_app.resolve(strict=True), contents, args.runtime_input)
         for file in ("profile.json", "THIRD_PARTY_NOTICES.md"):
             shutil.copy2(DEV / file, res / file)
         shutil.copy2(DEV.parent / "LICENSE", res / "LICENSE")
@@ -120,7 +117,7 @@ def main():
         run("xcrun", "clang", "-arch", "arm64", "-fobjc-arc", "-mmacosx-version-min=26.6", "-O2",
             f'-DPR4_NATIVE_SHA256="{PROFILE["native_sha256"]}"',
             "-Wall", "-Wextra", "-Wno-deprecated-declarations", "-Wno-unused-parameter",
-            "-framework", "AppKit", "-framework", "Security", "-framework", "UniformTypeIdentifiers",
+            "-framework", "AppKit",
             "-framework", "CoreFoundation", "-lz", DEV / "launcher.c", DEV / "language_picker.m",
             DEV / "import.m", DEV / "overlay.m", "-o", mac / "PortRoyale4")
         run("codesign", "--force", "--sign", "-", app)
