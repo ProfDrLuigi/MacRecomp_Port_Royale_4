@@ -1,0 +1,73 @@
+{
+  "game_version": "1.6.0.21040",
+  "images": [
+    {
+      "name": "PortRoyale4.exe",
+      "sha256": "e617edbb17cd16fc5cf3f409e67b4bc0b2bafb469528fbd5edb33cb387ac0f94",
+      "source": "game"
+    },
+    {
+      "name": "bink2w64.dll",
+      "sha256": "cc5cdb42b39d2e50bef53936781605904cb963f5733053e1484c025d0b88a922",
+      "source": "game"
+    },
+    {
+      "name": "fmod.dll",
+      "sha256": "80190e65c31daf0871f1b9116215cc9d6be525a4b9c37399c8764a7be8b8edaa",
+      "source": "game"
+    },
+    {
+      "name": "fmodstudio.dll",
+      "sha256": "832a16561c3edca803f22a6d59c5b4b3111d20ae4a10bae51a1e6d1f3d6c9936",
+      "source": "game"
+    },
+    {
+      "name": "steam_api64.dll",
+      "sha256": "3317156862d551d5f06d810596fb40cf9d9d68db864a7716a48bc4e57102677c",
+      "source": "game"
+    },
+    {
+      "name": "Galaxy64.dll",
+      "sha256": "cdc1dd81e6287b169b0921c5011add80bcd5512d0b9e5f977e178ef16d0d924a",
+      "source": "game"
+    },
+    {
+      "name": "EOSSDK-Win64-Shipping.dll",
+      "sha256": "e482ab176a01b79daea2c30ac35f0bf9c23fe8a0eccdc20a39bdd81b4ed51c6c",
+      "source": "game"
+    },
+    {
+      "name": "AnselSDK64.dll",
+      "sha256": "7fec0c1e67343476521bf224fd56119bd052969894b01ee2079055da3000291e",
+      "source": "game"
+    },
+    {
+      "name": "msvcp140.dll",
+      "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
+      "source": "system"
+    },
+    {
+      "name": "vcruntime140.dll",
+      "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
+      "source": "system"
+    },
+    {
+      "name": "vcruntime140_1.dll",
+      "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
+      "source": "system"
+    },
+    {
+      "name": "d3d11.dll",
+      "sha256": "01408e16837970f0f6e2a744d9dff6bfa9a873bc437bb9c3b2d998b42ede743c",
+      "source": "dxvk"
+    },
+    {
+      "name": "dxgi.dll",
+      "sha256": "939e7d7217abdb1884b26d5563519a29bc36bbd35eb71896c2ae17588f4cef75",
+      "source": "dxvk"
+    }
+  ],
+  "renderer_sha256": "12c860d8440498e0d08a010f279e2673fbcf40f66e04e39d8e1ff36124fd5dee",
+  "native_sha256": "4e8983513f021ce64d8f52640e582f66af288529c0f47b997347f35c765098db",
+  "patch_sha256": "e232d818e7514c5099200edea3e6bdba3657ce2f8ff0fb91c1013b293ad7f61c"
+}

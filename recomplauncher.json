@@ -1,0 +1,158 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Port Royale 4 (macOS)",
+  "repo": "ProfDrLuigi/MacRecomp_Port_Royale_4",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Installed Port Royale 4 folder",
+      "help": "Select the Windows installation of Port Royale 4, build 1.6.0.21040, with PortRoyale4.exe, data0.fuk, data1.fuk and patch.fuk.",
+      "formats": [
+        {
+          "type": "folder"
+        }
+      ]
+    }
+  ],
+  "start": {
+    "program": [
+      "Port Royale 4.app"
+    ],
+    "args": [
+      "--play",
+      "--home={data}"
+    ]
+  },
+  "prepare": {
+    "program": [
+      "Port Royale 4.app"
+    ],
+    "args": [
+      "--prepare",
+      "--home={data}",
+      "--game={input:game}"
+    ],
+    "done": [
+      "{data}/Imported/.pr4-ready",
+      "{data}/Imported/Contents/Resources/GameData/PortRoyale4.exe",
+      "{data}/Imported/Contents/Resources/GameData/patch.fuk",
+      "{data}/Imported/Contents/Resources/GameData/patc2.fuk"
+    ],
+    "keeps_copy": true
+  },
+  "system": {
+    "macos": {
+      "version": "26.6",
+      "graphics": {
+        "metal": "4"
+      }
+    }
+  },
+  "saves": [
+    "{data}/users",
+    "{data}/LauncherLanguage.plist",
+    "{data}/pr4-metal-hud.json"
+  ],
+  "folders": {
+    "game": [
+      {
+        "path": "{data}/Imported/Contents/Resources/GameData"
+      }
+    ],
+    "saves": [
+      {
+        "path": "{data}/users"
+      }
+    ],
+    "logs": [
+      {
+        "path": "{data}/Logs"
+      }
+    ]
+  },
+  "exit_codes": {
+    "20": "Import failed. Check the original game build and installation folder, and make sure the destination has sufficient free space."
+  },
+  "settings": [
+    {
+      "id": "language",
+      "label": "Game language",
+      "group": "Game",
+      "in": "args",
+      "choices": [
+        {
+          "label": "Launcher preference",
+          "args": []
+        },
+        {
+          "label": "Deutsch",
+          "args": [
+            "--language=dede"
+          ]
+        },
+        {
+          "label": "English",
+          "args": [
+            "--language=enus"
+          ]
+        },
+        {
+          "label": "Français",
+          "args": [
+            "--language=frfr"
+          ]
+        },
+        {
+          "label": "Español",
+          "args": [
+            "--language=eses"
+          ]
+        },
+        {
+          "label": "Italiano",
+          "args": [
+            "--language=itit"
+          ]
+        },
+        {
+          "label": "Português",
+          "args": [
+            "--language=ptpt"
+          ]
+        },
+        {
+          "label": "Русский",
+          "args": [
+            "--language=ruru"
+          ]
+        },
+        {
+          "label": "日本語",
+          "args": [
+            "--language=jpjp"
+          ]
+        },
+        {
+          "label": "한국어",
+          "args": [
+            "--language=kokr"
+          ]
+        },
+        {
+          "label": "简体中文",
+          "args": [
+            "--language=zhcn"
+          ]
+        },
+        {
+          "label": "繁體中文",
+          "args": [
+            "--language=zhtw"
+          ]
+        }
+      ]
+    }
+  ]
+}

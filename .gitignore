@@ -1,0 +1,12 @@
+.DS_Store
+*.app/
+*.zip
+*.zip.sha256
+*.exe
+*.dll
+*.dylib
+*.fuk
+*.bk2
+build/
+dist/
+GameData/
