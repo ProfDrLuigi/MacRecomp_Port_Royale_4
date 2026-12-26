@@ -27,6 +27,8 @@ The importer checks file hashes for the supported build and copies the required 
 
 ## Screenshots
 
+<img width="681" height="412" alt="image" src="https://github.com/user-attachments/assets/d2829161-29a2-4ddf-b2ed-cc2a0ad39c3f" />
+
 ![Port Royale 4 launcher in English before the first import](screenshots/launcher.png)
 
 ![Port Royale 4 launcher in German before the first import](screenshots/launcher-de.png)
